@@ -279,19 +279,19 @@ export default function PortfolioPage({ initialProjects = null }: { initialProje
                 className={`group flex flex-col gap-4 min-w-[85vw] sm:min-w-0 snap-center ${!project.link ? 'cursor-default' : 'cursor-pointer'}`}
                 onClick={(e) => !project.link && e.preventDefault()}
               >
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-800 p-0 sm:p-0">
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-800 p-6">
                     {project.image_url ? (
                         <>
                           <img
                             src={project.image_url}
                             alt={project.title}
-                            className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${project.mobile_image_url ? 'hidden sm:block' : 'block'}`}
+                            className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ${project.mobile_image_url ? 'hidden sm:block' : 'block'}`}
                           />
                           {project.mobile_image_url && (
                             <img
                               src={project.mobile_image_url}
                               alt={`${project.title} mobile`}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 block sm:hidden"
+                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 block sm:hidden"
                             />
                           )}
                         </>
