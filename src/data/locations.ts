@@ -3,7 +3,7 @@ export const officeLocations = [
     slug: 'london',
     city: 'London',
     name: 'Head Office',
-    address: '20 Wenlock Road, London N1 7GU',
+    address: '66 Paul St, London EC2N 4NA',
     country: 'United Kingdom',
     description: 'Our global headquarters located in the heart of London, driving digital innovation for enterprise clients.',
     image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=2000&auto=format&fit=crop',

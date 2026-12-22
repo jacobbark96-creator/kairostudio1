@@ -94,20 +94,19 @@ export default function RootLayout({
         },
         image: 'https://kairostudio.co.uk/icon.png',
         email: 'hello@kairostudio.co.uk',
-        telephone: '+44 161 570 1679',
         address: [
+          {
+            '@type': 'PostalAddress',
+            streetAddress: '66 Paul St',
+            addressLocality: 'London',
+            postalCode: 'EC2N 4NA',
+            addressCountry: 'GB'
+          },
           {
             '@type': 'PostalAddress',
             streetAddress: '11 King Street',
             addressLocality: 'Manchester',
             postalCode: 'M2 4AH',
-            addressCountry: 'GB'
-          },
-          {
-            '@type': 'PostalAddress',
-            streetAddress: '20 Wenlock Road',
-            addressLocality: 'London',
-            postalCode: 'N1 7GU',
             addressCountry: 'GB'
           }
         ],
@@ -115,15 +114,6 @@ export default function RootLayout({
           '@type': 'Country',
           name: 'United Kingdom'
         },
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            telephone: '+44 161 570 1679',
-            contactType: 'customer service',
-            areaServed: 'GB',
-            availableLanguage: 'English'
-          }
-        ],
         sameAs: [
           'https://instagram.com/kairostudioglobal',
           'https://linkedin.com/company/kairo-studio',

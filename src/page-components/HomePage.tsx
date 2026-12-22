@@ -1,5 +1,5 @@
 "use client";
-import { ArrowRight, Palette, Code, Zap, Sparkles, X, Layout, Smartphone, TrendingUp, CheckCircle, RefreshCw } from 'lucide-react';
+import { ArrowRight, Palette, Code, Zap, Sparkles, X, Layout, Smartphone, TrendingUp, CheckCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from 'framer-motion';
@@ -8,7 +8,6 @@ import { supabase } from '../lib/supabase';
 import TypewriterHero from '../components/TypewriterHero';
 import SEO from '../components/SEO';
 import FeaturedProjects from '../components/FeaturedProjects';
-import InvestmentCalculator from '../components/InvestmentCalculator';
 
 import { useUI } from '../context/UIContext';
 import confetti from 'canvas-confetti';
@@ -40,19 +39,6 @@ export default function HomePage() {
   const [heroTitleAlt1, setHeroTitleAlt1] = useState('We build brands that convert');
   const [heroTitleAlt2, setHeroTitleAlt2] = useState('We design products that scale');
   const [heroSubtitle, setHeroSubtitle] = useState('We design and develop professional websites, build bespoke digital solutions and help businesses grow through search engine optimisation and AI automation.');
-
-  const [showCalculator, setShowCalculator] = useState(false);
-  const [showMobileCalculator, setShowMobileCalculator] = useState(false);
-  
-  // Prevent scroll when mobile calculator modal is open
-  useEffect(() => {
-    if (showMobileCalculator) {
-        document.body.style.overflow = 'hidden';
-    } else {
-        document.body.style.overflow = 'unset';
-    }
-    return () => { document.body.style.overflow = 'unset'; }
-  }, [showMobileCalculator]);
 
   // Handle Jackpot Celebration
   useEffect(() => {
@@ -166,8 +152,8 @@ export default function HomePage() {
         </div>
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            <div className="text-center lg:text-left mt-8 sm:mt-0">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mt-8 sm:mt-0">
               {/* Primary H1. Static (server-rendered) so crawlers always see a
                   keyword-focused, national headline rather than an empty animation. */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black leading-[1.1] sm:leading-[1.05] tracking-tight text-gray-900 dark:text-white mb-4 sm:mb-6 drop-shadow-sm">
@@ -190,11 +176,11 @@ export default function HomePage() {
                 )}
               </div>
               
-              <p className="text-lg sm:text-2xl text-gray-800 dark:text-gray-100 max-w-[20rem] sm:max-w-2xl mx-auto lg:mx-0 mb-8 sm:mb-10 leading-relaxed font-medium sm:font-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] sm:drop-shadow-sm p-2 sm:p-0">
+              <p className="text-lg sm:text-2xl text-gray-800 dark:text-gray-100 max-w-[20rem] sm:max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed font-medium sm:font-light drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)] sm:drop-shadow-sm p-2 sm:p-0">
                 {heroSubtitle}
               </p>
               
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 px-4 sm:px-0">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-4 sm:px-0">
                 <Link 
                   href="/book"
                   className="group w-full sm:w-auto px-8 py-4 sm:py-4 bg-gray-900 dark:bg-white text-white dark:text-black rounded-full hover:bg-brand-600 dark:hover:bg-brand-400 dark:hover:text-white transition-all duration-300 flex items-center justify-center gap-2 text-base sm:text-lg font-bold shadow-xl shadow-brand-500/20 hover:shadow-brand-500/40 hover:-translate-y-1 active:scale-[0.98]"
@@ -202,119 +188,7 @@ export default function HomePage() {
                   Start Project
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                
-                {/* Mobile Swipe to Analyse Slider */}
-                <div 
-                  className="md:hidden w-full relative h-[60px] bg-white/80 dark:bg-black/40 backdrop-blur-md rounded-full overflow-hidden border border-gray-300 dark:border-white/10 shadow-lg flex items-center mt-2 touch-none cursor-pointer"
-                  onClick={() => setShowMobileCalculator(true)}
-                  onTouchStart={(e) => {
-                    const slider = e.currentTarget;
-                    const touch = e.touches[0];
-                    const startX = touch.clientX;
-                    const thumb = slider.querySelector('.swipe-thumb') as HTMLElement;
-                    const text = slider.querySelector('.swipe-text') as HTMLElement;
-                    const maxSlide = slider.offsetWidth - thumb.offsetWidth - 8; // 8px for padding
-                    
-                    thumb.style.transition = 'none';
-                    if(text) text.style.transition = 'none';
-
-                    const handleTouchMove = (e: TouchEvent) => {
-                      const currentX = e.touches[0].clientX;
-                      let diff = currentX - startX;
-                      
-                      // Clamp the swipe between 0 and maxSlide
-                      if (diff < 0) diff = 0;
-                      if (diff > maxSlide) diff = maxSlide;
-                      
-                      thumb.style.transform = `translateX(${diff}px)`;
-                      
-                      // Fade out text as you swipe
-                      if(text) {
-                          const opacity = 1 - (diff / (maxSlide * 0.5));
-                          text.style.opacity = Math.max(0, opacity).toString();
-                      }
-                      
-                      // If swiped all the way (or close enough), trigger action
-                      if (diff > maxSlide * 0.85) {
-                        handleTouchEnd();
-                        setShowMobileCalculator(true);
-                      }
-                    };
-
-                    const handleTouchEnd = () => {
-                      thumb.style.transition = 'transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)';
-                      thumb.style.transform = 'translateX(0px)';
-                      if(text) {
-                          text.style.transition = 'opacity 0.3s ease';
-                          text.style.opacity = '1';
-                      }
-                      
-                      document.removeEventListener('touchmove', handleTouchMove);
-                      document.removeEventListener('touchend', handleTouchEnd);
-                    };
-
-                    document.addEventListener('touchmove', handleTouchMove, { passive: false });
-                    document.addEventListener('touchend', handleTouchEnd);
-                  }}
-                >
-                  {/* The swipeable thumb */}
-                  <div className="swipe-thumb absolute left-1 top-1 bottom-1 w-14 bg-gradient-to-r from-brand-600 to-brand-500 rounded-full flex items-center justify-center shadow-lg z-10">
-                    <ArrowRight className="w-6 h-6 text-white" />
-                  </div>
-                  
-                  {/* The instructional text */}
-                  <span className="swipe-text w-full text-center text-sm font-bold text-gray-900 dark:text-gray-200 pl-10 pointer-events-none drop-shadow-sm">
-                    Investment Calculator
-                  </span>
-                </div>
               </div>
-            </div>
-            
-            <div className="flex justify-center lg:justify-end relative">
-              {/* DESKTOP BOX - Investment Calculator */}
-              <div 
-                className="hidden md:block w-full max-w-lg relative z-10 transition-all duration-500 group"
-              >
-                <div 
-                  className="relative overflow-hidden rounded-3xl bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] dark:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.4)] border border-white/50 dark:border-white/10"
-                >
-                  <div className="relative z-10 p-10 text-center bg-white/40 dark:bg-black/40 backdrop-blur-sm">
-                    <div className="w-16 h-16 bg-brand-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                      <RefreshCw className="w-8 h-8 text-brand-600 dark:text-brand-400" />
-                    </div>
-                    
-                    <h3 className="text-3xl font-display font-black text-gray-900 dark:text-white mb-4 tracking-tight">
-                      Website Investment Calculator
-                    </h3>
-                    
-                    <p className="text-gray-500 dark:text-gray-400 text-base mb-8 max-w-sm mx-auto leading-relaxed">
-                      Answer 5 quick questions to get an instant recommendation and pricing for your new project.
-                    </p>
-                    
-                    <button 
-                      onClick={() => setShowCalculator(true)}
-                      className="w-full py-5 bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 rounded-2xl font-bold text-lg shadow-lg active:scale-[0.98] transition-all flex justify-center items-center gap-2"
-                    >
-                      Start Calculator
-                      <ArrowRight className="w-5 h-5" />
-                    </button>
-                    
-                    <div className="mt-6 flex flex-col items-center justify-center gap-2">
-                      <div className="flex items-center gap-1 text-yellow-400">
-                        {[...Array(5)].map((_, i) => (
-                          <svg key={i} className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        ))}
-                      </div>
-                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Instant quote. No obligation.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <InvestmentCalculator 
-                isOpen={showCalculator} 
-                onClose={() => setShowCalculator(false)} 
-              />
             </div>
           </div>
         </div>
@@ -333,14 +207,14 @@ export default function HomePage() {
         <div className="flex w-max animate-[marquee_30s_linear_infinite] opacity-60 dark:opacity-40 hover:opacity-100 transition-opacity duration-300">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="flex items-center gap-16 px-8">
-              <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" />
-              <img src="https://cdn.simpleicons.org/nextdotjs" alt="Next.js" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300 dark:invert" />
-              <img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="TailwindCSS" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" />
-              <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" />
-              <img src="https://cdn.simpleicons.org/supabase/3ECF8E" alt="Supabase" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" />
-              <img src="https://cdn.simpleicons.org/stripe/6366F1" alt="Stripe" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" />
-              <img src="https://cdn.simpleicons.org/vercel" alt="Vercel" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300 dark:invert" />
-              <img src="https://cdn.simpleicons.org/framer" alt="Framer Motion" className="h-8 md:h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300 dark:invert" />
+              <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" className="h-8 md:h-10 w-auto object-contain transition-all duration-300" />
+              <img src="https://cdn.simpleicons.org/nextdotjs" alt="Next.js" className="h-8 md:h-10 w-auto object-contain transition-all duration-300 dark:invert" />
+              <img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="TailwindCSS" className="h-8 md:h-10 w-auto object-contain transition-all duration-300" />
+              <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" className="h-8 md:h-10 w-auto object-contain transition-all duration-300" />
+              <img src="https://cdn.simpleicons.org/supabase/3ECF8E" alt="Supabase" className="h-8 md:h-10 w-auto object-contain transition-all duration-300" />
+              <img src="https://cdn.simpleicons.org/stripe/6366F1" alt="Stripe" className="h-8 md:h-10 w-auto object-contain transition-all duration-300" />
+              <img src="https://cdn.simpleicons.org/vercel" alt="Vercel" className="h-8 md:h-10 w-auto object-contain transition-all duration-300 dark:invert" />
+              <img src="https://cdn.simpleicons.org/framer" alt="Framer Motion" className="h-8 md:h-10 w-auto object-contain transition-all duration-300 dark:invert" />
             </div>
           ))}
         </div>
@@ -435,27 +309,22 @@ export default function HomePage() {
 
           <div className="flex w-max animate-[marquee_40s_linear_infinite_reverse]">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="flex items-center gap-16 px-8">
-                {marqueeProjects.map((p: any) => {
-                   const name = p.client_name?.toLowerCase() || '';
-                    // White logos would be invisible on the light background, so
-                    // invert them in light mode (dark mode keeps them white).
-                    const isWhiteLogo = name.includes('open energy') || name.includes('openlead academy') || name.includes('openlead');
-                    
-                    return (
-                     <div key={p.id} className="flex items-center gap-4">
-                       {p.logo_url || p.image_url ? (
-                         <img 
-                            src={p.logo_url || p.image_url} 
-                            alt={p.client_name} 
-                            className={`h-16 md:h-20 w-auto object-contain ${isWhiteLogo ? 'invert dark:invert-0' : ''}`} 
-                          />
-                       ) : (
-                         <span className="text-2xl md:text-3xl font-bold text-gray-600 dark:text-gray-400">{p.client_name}</span>
-                       )}
-                     </div>
-                   );
-                 })}
+              <div key={i} className="flex items-center gap-12 md:gap-16 px-6 md:px-8">
+                {marqueeProjects.map((p: any) => (
+                  // Fixed-size box so every logo occupies the same footprint,
+                  // giving the carousel a uniform look.
+                  <div key={p.id} className="flex h-16 w-36 md:h-20 md:w-44 items-center justify-center">
+                    {p.logo_url || p.image_url ? (
+                      <img
+                        src={p.logo_url || p.image_url}
+                        alt={p.client_name || 'Client logo'}
+                        className="max-h-full max-w-full object-contain dark:invert"
+                      />
+                    ) : (
+                      <span className="text-2xl md:text-3xl font-bold text-gray-600 dark:text-gray-400">{p.client_name}</span>
+                    )}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
@@ -497,12 +366,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* MOBILE MODAL - Website Investment Calculator */}
-      <InvestmentCalculator 
-        isOpen={showMobileCalculator} 
-        onClose={() => setShowMobileCalculator(false)} 
-      />
     </>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { Mail, MapPin, Instagram, Linkedin, Github, Phone } from 'lucide-react';
+import { Mail, MapPin, Instagram, Linkedin, Github } from 'lucide-react';
 import Link from 'next/link';
 import { siteConfig } from '../data/siteConfig';
 
@@ -148,15 +148,6 @@ export default function Footer({ logo, onShowContact }: FooterProps) {
                     {siteConfig.locations.franchises.map(f => f.city).join(' | ')}
                   </p>
                 </div>
-              </li>
-              <li className="flex items-center gap-3 justify-center md:justify-start">
-                <Phone className="w-5 h-5 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />
-                <a
-                  href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`}
-                  className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-200"
-                >
-                  {siteConfig.phone}
-                </a>
               </li>
               <li className="flex items-center gap-3 justify-center md:justify-start">
                 <Mail className="w-5 h-5 text-cyan-600 dark:text-cyan-400 flex-shrink-0" />
