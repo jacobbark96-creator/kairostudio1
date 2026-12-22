@@ -9,7 +9,6 @@ import TypewriterHero from '../components/TypewriterHero';
 import SEO from '../components/SEO';
 import FeaturedProjects from '../components/FeaturedProjects';
 import InvestmentCalculator from '../components/InvestmentCalculator';
-import CodeToCanvas from '../components/CodeToCanvas';
 
 import { useUI } from '../context/UIContext';
 import confetti from 'canvas-confetti';
@@ -349,76 +348,6 @@ export default function HomePage() {
 
 
       
-      {/* Code-to-Canvas Interactive Section */}
-      <CodeToCanvas />
-
-      {/* Client Logos Marquee */}
-      {marqueeProjects.length > 0 && (
-        <section className="py-16 border-b border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-[#050505]/50 overflow-hidden relative flex flex-col items-center">
-          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-gray-50 dark:from-[#050505] to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-gray-50 dark:from-[#050505] to-transparent z-10 pointer-events-none" />
-          
-          <div className="w-full text-center mb-10 relative z-20">
-             <span className="text-xs font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase tracking-[0.2em] bg-white/50 dark:bg-black/50 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-800 shadow-sm backdrop-blur-sm">
-               Trusted By
-             </span>
-          </div>
-
-          <div className="flex w-max animate-[marquee_40s_linear_infinite_reverse]">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="flex items-center gap-16 px-8">
-                {marqueeProjects.map((p: any) => {
-                   const name = p.client_name?.toLowerCase() || '';
-                    const isHyro = name.includes('hyro');
-                    const isSolarpedia = name.includes('solarpedia');
-                    const isOpenlead = name.includes('openlead');
-                    const isVerdePizza = name.includes('verde') || name.includes('pizza');
-                    const isWhiteLogo = name.includes('open energy') || name.includes('openlead academy') || name.includes('openlead');
-                    
-                    let heightClass = 'h-[90px] md:h-28'; // Default for others
-                    if (isHyro) heightClass = 'h-[58px] md:h-[72px]'; // 10% reduction from h-16/h-20
-                    if (isSolarpedia) heightClass = 'h-[163px] md:h-[204px]'; // Another 10% increase from 185/148
-                    if (isOpenlead) heightClass = 'h-[119px] md:h-[147px]'; // 10% increase from 134/108
-                    if (isVerdePizza) heightClass = 'h-[99px] md:h-[123px]'; // 10% increase from 28/90
-                    
-                    return (
-                     <div key={p.id} className="flex items-center gap-4 group/logo">
-                       {p.logo_url || p.image_url ? (
-                         <img 
-                            src={p.logo_url || p.image_url} 
-                            alt={p.client_name} 
-                            className={`${heightClass} w-auto object-contain grayscale group-hover/logo:grayscale-0 transition-all duration-0 ${isWhiteLogo ? 'invert dark:invert-0' : ''}`} 
-                          />
-                       ) : (
-                         <span className="text-2xl md:text-3xl font-bold text-gray-600 dark:text-gray-400">{p.client_name}</span>
-                       )}
-                     </div>
-                   );
-                 })}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-
-<section className="hidden">
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-10 sm:mb-24">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 text-gray-900 dark:text-white tracking-tight">
-              Selected Work
-            </h2>
-            <p className="text-base sm:text-xl text-gray-600 dark:text-gray-400 max-w-[18rem] mx-auto mb-8 font-normal leading-relaxed">
-              See how we help brands grow through digital innovation.
-            </p>
-          </div>
-          
-          <div className="w-full">
-            <FeaturedProjects />
-          </div>
-        </div>
-      </section>
-
       <section className="py-16 sm:py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center mb-12 sm:mb-24">
@@ -488,6 +417,65 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Client Logos Marquee */}
+      {marqueeProjects.length > 0 && (
+        <section className="py-16 border-b border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-[#050505]/50 overflow-hidden relative flex flex-col items-center">
+          <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-gray-50 dark:from-[#050505] to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-gray-50 dark:from-[#050505] to-transparent z-10 pointer-events-none" />
+          
+          <div className="w-full text-center mb-10 relative z-20">
+             <span className="text-xs font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase tracking-[0.2em] bg-white/50 dark:bg-black/50 px-4 py-2 rounded-full border border-gray-200 dark:border-gray-800 shadow-sm backdrop-blur-sm">
+               Trusted By
+             </span>
+          </div>
+
+          <div className="flex w-max animate-[marquee_40s_linear_infinite_reverse]">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="flex items-center gap-16 px-8">
+                {marqueeProjects.map((p: any) => {
+                   const name = p.client_name?.toLowerCase() || '';
+                    // White logos would be invisible on the light background, so
+                    // invert them in light mode (dark mode keeps them white).
+                    const isWhiteLogo = name.includes('open energy') || name.includes('openlead academy') || name.includes('openlead');
+                    
+                    return (
+                     <div key={p.id} className="flex items-center gap-4">
+                       {p.logo_url || p.image_url ? (
+                         <img 
+                            src={p.logo_url || p.image_url} 
+                            alt={p.client_name} 
+                            className={`h-16 md:h-20 w-auto object-contain ${isWhiteLogo ? 'invert dark:invert-0' : ''}`} 
+                          />
+                       ) : (
+                         <span className="text-2xl md:text-3xl font-bold text-gray-600 dark:text-gray-400">{p.client_name}</span>
+                       )}
+                     </div>
+                   );
+                 })}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+
+<section className="hidden">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center mb-10 sm:mb-24">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 text-gray-900 dark:text-white tracking-tight">
+              Selected Work
+            </h2>
+            <p className="text-base sm:text-xl text-gray-600 dark:text-gray-400 max-w-[18rem] mx-auto mb-8 font-normal leading-relaxed">
+              See how we help brands grow through digital innovation.
+            </p>
+          </div>
+          
+          <div className="w-full">
+            <FeaturedProjects />
           </div>
         </div>
       </section>
