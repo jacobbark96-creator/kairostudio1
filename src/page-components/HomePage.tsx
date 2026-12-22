@@ -40,7 +40,7 @@ export default function HomePage() {
   const [heroTitle, setHeroTitle] = useState('We craft digital experiences that inspire');
   const [heroTitleAlt1, setHeroTitleAlt1] = useState('We build brands that convert');
   const [heroTitleAlt2, setHeroTitleAlt2] = useState('We design products that scale');
-  const [heroSubtitle, setHeroSubtitle] = useState('Transform your vision into stunning digital realities. We blend creativity with technology to build brands that captivate and convert.');
+  const [heroSubtitle, setHeroSubtitle] = useState('We design and develop professional websites, build bespoke digital solutions and help businesses grow through search engine optimisation and AI automation.');
 
   const [showCalculator, setShowCalculator] = useState(false);
   const [showMobileCalculator, setShowMobileCalculator] = useState(false);
@@ -119,6 +119,7 @@ export default function HomePage() {
       icon: Layout,
       title: 'Done-For-You Web Presence',
       description: 'We build, host, and manage your entire website for a flat monthly fee. No huge upfront costs, just a high-performing site that works.',
+      href: '/website-development',
       bgClass: 'bg-brand-500/5 dark:bg-brand-500/10',
       image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop', // Pinkish abstract
     },
@@ -126,6 +127,7 @@ export default function HomePage() {
       icon: TrendingUp,
       title: 'Continuous SEO & Growth',
       description: 'Your site isn’t a digital brochure—it’s an engine. We continually optimize your presence so customers can actually find you on Google.',
+      href: '/seo-services',
       bgClass: 'bg-purple-500/5 dark:bg-purple-500/10',
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop', // Digital dashboard
     },
@@ -133,6 +135,7 @@ export default function HomePage() {
       icon: Palette,
       title: 'Modern Brand Identity',
       description: 'Look like the premium business you are. We craft logos and visual systems that build immediate trust with your future customers.',
+      href: '/web-design',
       bgClass: 'bg-pink-500/5 dark:bg-pink-500/10',
       image: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?q=80&w=1974&auto=format&fit=crop', // Abstract waves
     },
@@ -166,17 +169,23 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <div className="text-center lg:text-left mt-8 sm:mt-0">
-              <div className="min-h-[120px] sm:min-h-[200px] mb-4 sm:mb-8">
+              {/* Primary H1. Static (server-rendered) so crawlers always see a
+                  keyword-focused, national headline rather than an empty animation. */}
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black leading-[1.1] sm:leading-[1.05] tracking-tight text-gray-900 dark:text-white mb-4 sm:mb-6 drop-shadow-sm">
+                Professional Web Design &amp; Digital Solutions for UK Businesses
+              </h1>
+              {/* Animated supporting line */}
+              <div className="min-h-[60px] sm:min-h-[80px] mb-4 sm:mb-6">
                 {isJackpot ? (
                     <TypewriterHero 
                       texts={["JACKPOT!!!"]} 
-                      className="block text-5xl sm:text-6xl md:text-7xl lg:text-7xl font-display font-bold leading-[1.1] sm:leading-[0.9] tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 pb-2 sm:pb-4 scale-110 origin-center lg:origin-left transition-all duration-500"
+                      className="block text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 scale-105 origin-center lg:origin-left transition-all duration-500"
                       speed={150}
                     />
                 ) : (
                     <TypewriterHero 
                       texts={[heroTitle, heroTitleAlt1, heroTitleAlt2].filter(t => t && t.trim().length > 0)} 
-                      className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black leading-[1.1] sm:leading-[1.05] tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-brand-800 to-brand-600 dark:from-white dark:via-gray-100 dark:to-brand-200 pb-2 sm:pb-4 drop-shadow-sm"
+                      className="block text-xl sm:text-2xl md:text-3xl font-display font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400"
                       speed={70}
                     />
                 )}
@@ -435,7 +444,7 @@ export default function HomePage() {
             {services.map((service, index) => (
               <Link
                 key={index}
-                href="/services"
+                href={service.href}
                 className={`w-[75vw] sm:w-auto shrink-0 snap-center group flex flex-col p-6 sm:p-10 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-gray-200 dark:border-gray-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-2xl hover:shadow-brand-500/10 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden ${
                   index === 1 ? 'md:-translate-y-8' : ''
                 }`}

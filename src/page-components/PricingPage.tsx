@@ -18,6 +18,44 @@ export interface PricingPlan {
   sort_order: number;
 }
 
+const PRICING_FAQS = [
+  {
+    question: 'How much does a website cost in the UK?',
+    answer:
+      'The cost depends on the number of pages, the complexity of the design and any custom features you need. We keep our packages affordable and agree a fixed price before any work begins, so there are no surprises.',
+  },
+  {
+    question: 'Are there any hidden fees?',
+    answer:
+      'No. The price we quote is the price you pay. Any optional extras, such as ongoing SEO or additional development, are clearly listed and priced separately so you can decide for yourself.',
+  },
+  {
+    question: 'Can I pay monthly?',
+    answer:
+      'Yes. Many of our packages are available on a monthly basis, which spreads the cost and includes ongoing hosting, support and updates. One-off project pricing is also available.',
+  },
+  {
+    question: 'Do your packages include hosting and maintenance?',
+    answer:
+      'Our monthly packages include hosting and ongoing support as standard. If you would prefer to manage these yourself, we can quote for a one-off build instead.',
+  },
+  {
+    question: 'Do you offer SEO with your websites?',
+    answer:
+      'Yes. Every website we build follows search engine best practice, and we offer dedicated SEO services if you would like ongoing optimisation. See our SEO services page for more detail.',
+  },
+];
+
+const pricingFaqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PRICING_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+
 export default function PricingPage({ initialPlans = null }: { initialPlans?: any }) {
   const { openContactModal } = useUI();
   const [plans, setPlans] = useState<PricingPlan[]>(initialPlans || []);
@@ -129,6 +167,10 @@ export default function PricingPage({ initialPlans = null }: { initialPlans?: an
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqLd) }}
+      />
       <SEO 
         title="Pricing | Kairo Studio" 
         description="Transparent, value-driven pricing for custom web design, development, and digital strategy." 
@@ -154,11 +196,11 @@ export default function PricingPage({ initialPlans = null }: { initialPlans?: an
         <div className="max-w-7xl mx-auto relative z-10">
             <div className="text-center mb-10 mt-8 sm:mt-16">
                 <h1 className="text-5xl md:text-7xl font-display font-black text-gray-900 dark:text-white mb-6 tracking-tight drop-shadow-sm animate-fade-in-up animation-delay-200">
-                    Invest in your <br className="hidden md:block" />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400">digital future</span>
+                    Web design &amp; SEO <br className="hidden md:block" />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400">pricing &amp; packages</span>
                 </h1>
                 <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-light animate-fade-in-up animation-delay-400 mb-8">
-                    Simple, predictable pricing. No hidden fees, just exceptional value designed to help your business scale.
+                    Transparent, predictable pricing for web design, website development and SEO services. No hidden fees, just clear packages designed to help your UK business grow.
                 </p>
 
                 {/* Currency Switcher */}
@@ -307,6 +349,26 @@ export default function PricingPage({ initialPlans = null }: { initialPlans?: an
                     </div>
                 </div>
             )}
+
+            {/* Pricing FAQ */}
+            <section className="max-w-3xl mx-auto mt-16 sm:mt-20 animate-fade-in-up animation-delay-500">
+                <h2 className="text-3xl sm:text-4xl font-display font-bold text-gray-900 dark:text-white tracking-tight text-center mb-10">
+                    Pricing questions, answered
+                </h2>
+                <div className="space-y-6">
+                    {PRICING_FAQS.map((faq) => (
+                        <div
+                            key={faq.question}
+                            className="rounded-2xl border border-white/60 dark:border-white/10 bg-white/70 dark:bg-black/40 backdrop-blur-xl p-6"
+                        >
+                            <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                                {faq.question}
+                            </h3>
+                            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
         </div>
       </div>
     </>

@@ -5,16 +5,16 @@ export const metadata: Metadata = {
   title: 'Careers | Join the Team',
   description: 'View our open positions and join the Kairo Studio team to help build the future of digital experiences.',
   alternates: {
-    canonical: '/careers/',
+    canonical: '/careers',
   },
   openGraph: {
     title: 'Careers | Join the Team | Kairo Studio',
     description: 'View our open positions and join the Kairo Studio team to help build the future of digital experiences.',
-    url: 'https://kairostudio.co.uk/careers/',
+    url: 'https://kairostudio.co.uk/careers',
     siteName: 'Kairo Studio',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Kairo Studio Careers',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Careers | Join the Team | Kairo Studio',
     description: 'View our open positions and join the Kairo Studio team to help build the future of digital experiences.',
-    images: ['https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop'],
+    images: ['/og-image.png'],
   },
 };
 

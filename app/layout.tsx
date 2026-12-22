@@ -9,14 +9,11 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kairostudio.co.uk'),
-  alternates: {
-    canonical: '/',
-  },
   title: {
-    default: 'Kairo Studio | Web Design Agency London | High-Performance Digital Solutions',
+    default: 'Web Design & SEO Agency UK | Kairo Studio',
     template: '%s | Kairo Studio'
   },
-  description: 'Premium digital agency specializing in custom web design, high-performance web applications, SEO optimization, and scalable digital products for modern brands.',
+  description: 'Affordable web design, custom website development and SEO services for UK businesses. Build your online presence with Kairo Studio.',
   authors: [{ name: 'Kairo Studio' }],
   creator: 'Kairo Studio',
   publisher: 'Kairo Studio',
@@ -34,10 +31,10 @@ export const metadata: Metadata = {
     siteName: 'Kairo Studio',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2940&auto=format&fit=crop', // Beautiful hero image placeholder for OG graph
+        url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Kairo Studio - Digital Agency',
+        alt: 'Kairo Studio — Web Design & SEO for UK Businesses',
       },
     ],
   },
@@ -46,7 +43,7 @@ export const metadata: Metadata = {
     title: 'Kairo Studio | High-Performance Digital Solutions',
     description: 'Premium digital agency specializing in custom web design and high-performance web applications.',
     creator: '@kairostudio',
-    images: ['https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2940&auto=format&fit=crop'],
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
@@ -78,57 +75,91 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Site-wide structured data. Kairo Studio competes nationally across the UK,
+  // so an Organization (with areaServed: United Kingdom) plus WebSite is used
+  // instead of a single-city LocalBusiness.
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Kairo Studio',
-    alternateName: 'Kairo Studio Web Design',
-    description: 'Premium digital agency specializing in custom web design, high-performance web applications, SEO optimization, and scalable digital products for modern brands.',
-    url: 'https://kairostudio.co.uk',
-    logo: 'https://kairostudio.co.uk/icon.png',
-    image: 'https://kairostudio.co.uk/icon.png',
-    email: 'hello@kairostudio.co.uk',
-    telephone: '+44 161 570 1679',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '20 Wenlock Road',
-      addressLocality: 'London',
-      postalCode: 'N1 7GU',
-      addressCountry: 'GB'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 51.5297,
-      longitude: -0.0886
-    },
-    branchOf: {
-      '@type': 'Organization',
-      name: 'Kairo Studio',
-      location: [
-        {
-          '@type': 'LocalBusiness',
-          name: 'Kairo Studio Manchester',
-          address: {
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://kairostudio.co.uk/#organization',
+        name: 'Kairo Studio',
+        alternateName: 'Kairo Studio Web Design',
+        description: 'UK web design and digital agency providing affordable websites, custom website development, ecommerce, SEO and AI automation for businesses across the United Kingdom.',
+        url: 'https://kairostudio.co.uk',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://kairostudio.co.uk/icon.png'
+        },
+        image: 'https://kairostudio.co.uk/icon.png',
+        email: 'hello@kairostudio.co.uk',
+        telephone: '+44 161 570 1679',
+        address: [
+          {
             '@type': 'PostalAddress',
             streetAddress: '11 King Street',
             addressLocality: 'Manchester',
             postalCode: 'M2 4AH',
             addressCountry: 'GB'
+          },
+          {
+            '@type': 'PostalAddress',
+            streetAddress: '20 Wenlock Road',
+            addressLocality: 'London',
+            postalCode: 'N1 7GU',
+            addressCountry: 'GB'
           }
-        }
-      ]
-    },
-    sameAs: [
-      'https://instagram.com/kairowebstudio',
-      'https://linkedin.com/company/kairo-studio',
-      'https://github.com/kairostudio',
-      'https://dribbble.com/kairostudio'
+        ],
+        areaServed: {
+          '@type': 'Country',
+          name: 'United Kingdom'
+        },
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            telephone: '+44 161 570 1679',
+            contactType: 'customer service',
+            areaServed: 'GB',
+            availableLanguage: 'English'
+          }
+        ],
+        sameAs: [
+          'https://instagram.com/kairostudioglobal',
+          'https://linkedin.com/company/kairo-studio',
+          'https://github.com/kairostudio',
+          'https://dribbble.com/kairostudio'
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://kairostudio.co.uk/#website',
+        url: 'https://kairostudio.co.uk',
+        name: 'Kairo Studio',
+        description: 'Affordable web design, custom website development and SEO services for UK businesses.',
+        publisher: {
+          '@id': 'https://kairostudio.co.uk/#organization'
+        },
+        inLanguage: 'en-GB'
+      }
     ]
   };
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-576160ZVQJ"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+
+              gtag('config', 'G-576160ZVQJ');
+            `,
+          }}
+        />
         <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18287243813"></script>
         <script
           dangerouslySetInnerHTML={{

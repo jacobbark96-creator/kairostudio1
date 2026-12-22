@@ -2,7 +2,7 @@ import DiscoveryForm from '../../src/components/DiscoveryForm';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Discovery Form | Kairo Studio',
+  title: 'Discovery Form',
   description: 'Internal discovery call form for Kairo Studio staff.',
   robots: {
     index: false,

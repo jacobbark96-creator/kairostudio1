@@ -423,6 +423,17 @@ const HolographicCard = ({ title, price, desc, features, icon: Icon, isPremium }
 
 
 // --- MAIN PAGE COMPONENT ---
+const SERVICE_PAGES = [
+  { name: 'Website Design', href: '/web-design', blurb: 'Design-led websites built around your brand and customers.' },
+  { name: 'Affordable Web Design', href: '/affordable-web-design', blurb: 'Professional websites at a fair, transparent price.' },
+  { name: 'Small Business Websites', href: '/small-business-web-design', blurb: 'Websites designed to win more enquiries for small businesses.' },
+  { name: 'Ecommerce Development', href: '/ecommerce-web-design', blurb: 'Online stores that are easy to browse, buy from and manage.' },
+  { name: 'Website Development', href: '/website-development', blurb: 'Fast, secure custom builds and integrations.' },
+  { name: 'SEO Services', href: '/seo-services', blurb: 'Sustainable search engine optimisation for UK businesses.' },
+  { name: 'AI Automation', href: '/ai-automation', blurb: 'Practical automation that saves your team time.' },
+  { name: 'Website Maintenance', href: '/website-maintenance', blurb: 'Ongoing updates, security and support.' },
+];
+
 export default function ServicesPage() {
   const { openContactModal } = useUI();
 
@@ -523,6 +534,37 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6">
             {services.map((service, index) => (
               <MagneticVideoCard key={index} service={service} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated service pages (internal linking) */}
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-[#050505] border-b border-gray-200 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-12 max-w-2xl">
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-gray-900 dark:text-white tracking-tight mb-4">
+              Explore our services
+            </h2>
+            <p className="text-lg text-gray-600 dark:text-gray-400 font-light leading-relaxed">
+              Each of our core services has its own dedicated page. Find the one that matches what your business needs.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SERVICE_PAGES.map((service) => (
+              <Link
+                key={service.href}
+                href={service.href}
+                className="group rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#111] p-6 hover:border-brand-500/50 transition-colors duration-300"
+              >
+                <span className="flex items-center justify-between gap-2 font-display font-bold text-gray-900 dark:text-white">
+                  {service.name}
+                  <ArrowRight className="w-4 h-4 text-brand-600 dark:text-brand-400 group-hover:translate-x-1 transition-transform" />
+                </span>
+                <p className="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  {service.blurb}
+                </p>
+              </Link>
             ))}
           </div>
         </div>

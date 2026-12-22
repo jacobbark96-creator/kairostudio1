@@ -18,6 +18,19 @@ const FOOTER_LINKS = [
   { name: 'Client Portal', href: '/dashboard' },
 ];
 
+// Dedicated service pages, linked with descriptive anchor text so both users
+// and search engines can reach them from every page on the site.
+const SERVICE_LINKS = [
+  { name: 'Website Design', href: '/web-design' },
+  { name: 'Affordable Web Design', href: '/affordable-web-design' },
+  { name: 'Small Business Websites', href: '/small-business-web-design' },
+  { name: 'Ecommerce Development', href: '/ecommerce-web-design' },
+  { name: 'Website Development', href: '/website-development' },
+  { name: 'SEO Services', href: '/seo-services' },
+  { name: 'AI Automation', href: '/ai-automation' },
+  { name: 'Website Maintenance', href: '/website-maintenance' },
+];
+
 const SOCIAL_LINKS = [
   {
     name: 'Instagram',
@@ -53,7 +66,7 @@ export default function Footer({ logo, onShowContact }: FooterProps) {
   return (
     <footer className="py-6 sm:py-8 md:py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 border-t border-gray-200 dark:border-gray-800">
       <div className="max-w-7xl mx-auto">
-        <div className="grid gap-10 md:grid-cols-4 md:gap-6 lg:gap-10 mb-8 md:mb-10">
+        <div className="grid gap-10 md:grid-cols-3 lg:grid-cols-5 md:gap-6 lg:gap-10 mb-8 md:mb-10">
           <div className="text-center md:text-left">
             {logo && (
               <div className="h-16 sm:h-20 lg:h-24 w-auto max-w-[220px] sm:max-w-[240px] lg:max-w-[280px] flex items-center justify-center mb-4 mx-auto md:mx-0">
@@ -93,6 +106,24 @@ export default function Footer({ logo, onShowContact }: FooterProps) {
                   Contact
                 </button>
               </li>
+            </ul>
+          </div>
+
+          <div className="text-center md:text-left">
+            <h3 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wider mb-4">
+              Services
+            </h3>
+            <ul className="space-y-3">
+              {SERVICE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-gray-600 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -4,16 +4,16 @@ export const metadata = {
   title: 'Franchise',
   description: 'Become your own boss. Open your own Kairo Studio office and work remotely with full training and unlimited support.',
   alternates: {
-    canonical: '/franchise/',
+    canonical: '/franchise',
   },
   openGraph: {
     title: 'Franchise | Kairo Studio',
     description: 'Become your own boss. Open your own Kairo Studio office and work remotely with full training and unlimited support.',
-    url: 'https://kairostudio.co.uk/franchise/',
+    url: 'https://kairostudio.co.uk/franchise',
     siteName: 'Kairo Studio',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Kairo Studio Franchise',
@@ -26,7 +26,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Franchise | Kairo Studio',
     description: 'Become your own boss. Open your own Kairo Studio office and work remotely with full training and unlimited support.',
-    images: ['https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2940&auto=format&fit=crop'],
+    images: ['/og-image.png'],
   },
 };
 

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       'custom-web-design-vs-templates': {
         title: 'Why Custom Web Design Outperforms Templates Every Time',
         excerpt: 'Discover why investing in a custom-built website yields higher conversion rates and better brand perception than off-the-shelf templates.',
-        image_url: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2000&auto=format&fit=crop',
+        image_url: '/og-image.png',
       }
     }[params.slug];
 
@@ -35,12 +35,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
         title: `${mockPost.title} | Kairo Blog`,
         description: mockPost.excerpt,
         alternates: {
-          canonical: `/blog/${params.slug}/`,
+          canonical: `/blog/${params.slug}`,
         },
         openGraph: {
           title: mockPost.title,
           description: mockPost.excerpt,
-          url: `https://kairostudio.co.uk/blog/${params.slug}/`,
+          url: `https://kairostudio.co.uk/blog/${params.slug}`,
           images: [{ url: mockPost.image_url }],
         }
       };
@@ -55,18 +55,18 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: post.title,
     description: post.excerpt,
     alternates: {
-      canonical: `https://kairostudio.co.uk/blog/${params.slug}/`,
+      canonical: `/blog/${params.slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      url: `https://kairostudio.co.uk/blog/${params.slug}/`,
+      url: `https://kairostudio.co.uk/blog/${params.slug}`,
       type: 'article',
       publishedTime: post.created_at,
       modifiedTime: post.updated_at || post.created_at,
       images: [
         {
-          url: post.image_url,
+          url: post.image_url || '/og-image.png',
           width: 1200,
           height: 630,
           alt: post.title,
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       card: 'summary_large_image',
       title: post.title,
       description: post.excerpt,
-      images: [post.image_url],
+      images: [post.image_url || '/og-image.png'],
     },
   };
 }
@@ -124,5 +124,34 @@ export default async function Page({ params }: { params: { slug: string } }) {
     .eq('slug', params.slug)
     .single();
 
-  return <BlogPost post={post || null} slug={params.slug} />;
+  // Article structured data, referencing the site-wide Organization node.
+  const articleLd = post
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: post.title,
+        description: post.excerpt,
+        image: post.image_url ? [post.image_url] : undefined,
+        datePublished: post.created_at,
+        dateModified: post.updated_at || post.created_at,
+        author: { '@id': 'https://kairostudio.co.uk/#organization' },
+        publisher: { '@id': 'https://kairostudio.co.uk/#organization' },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `https://kairostudio.co.uk/blog/${post.slug}`,
+        },
+      }
+    : null;
+
+  return (
+    <>
+      {articleLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+        />
+      )}
+      <BlogPost post={post || null} slug={params.slug} />
+    </>
+  );
 }

@@ -7,20 +7,20 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: {
-    absolute: 'Kairo Studio | High-Performance Digital Solutions & Web Design'
+    absolute: 'Web Design & SEO Agency UK | Kairo Studio'
   },
-  description: 'Premium digital agency specializing in custom web design, high-performance web applications, SEO optimization, and scalable digital products for modern brands.',
+  description: 'Affordable web design, custom website development and SEO services for UK businesses. Build your online presence with Kairo Studio.',
   openGraph: {
-    title: 'Kairo Studio | High-Performance Digital Solutions',
-    description: 'Premium digital agency specializing in custom web design, high-performance web applications, and scalable digital products.',
+    title: 'Web Design & SEO Agency UK | Kairo Studio',
+    description: 'Affordable web design, custom website development and SEO services for UK businesses.',
     url: 'https://kairostudio.co.uk',
     siteName: 'Kairo Studio',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2940&auto=format&fit=crop',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Kairo Studio - Premium Digital Agency',
+        alt: 'Kairo Studio — Web Design & SEO for UK Businesses',
       },
     ],
     locale: 'en_GB',
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kairo Studio | High-Performance Digital Solutions',
-    description: 'Premium digital agency specializing in custom web design and high-performance web applications.',
-    images: ['https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2940&auto=format&fit=crop'],
+    title: 'Web Design & SEO Agency UK | Kairo Studio',
+    description: 'Affordable web design, custom website development and SEO services for UK businesses.',
+    images: ['/og-image.png'],
   },
 };
 

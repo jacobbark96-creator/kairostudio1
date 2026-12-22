@@ -3,19 +3,19 @@ import { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
 
 export const metadata: Metadata = {
-  title: 'Pricing & Packages',
-  description: 'Transparent pricing for custom web design, development, and ongoing maintenance packages.',
+  title: 'Website Design & SEO Pricing Packages',
+  description: 'Transparent web design, website development and SEO pricing for UK businesses. Compare our packages and monthly plans with no hidden fees.',
   alternates: {
-    canonical: '/pricing/',
+    canonical: '/pricing',
   },
   openGraph: {
-    title: 'Pricing & Packages | Kairo Studio',
-    description: 'Transparent pricing for custom web design, development, and ongoing maintenance packages.',
-    url: 'https://kairostudio.co.uk/pricing/',
+    title: 'Website Design & SEO Pricing Packages | Kairo Studio',
+    description: 'Transparent web design, website development and SEO pricing for UK businesses. Compare our packages and monthly plans with no hidden fees.',
+    url: 'https://kairostudio.co.uk/pricing',
     siteName: 'Kairo Studio',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2940&auto=format&fit=crop',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Kairo Studio Pricing',
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pricing & Packages | Kairo Studio',
-    description: 'Transparent pricing for custom web design, development, and ongoing maintenance packages.',
-    images: ['https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2940&auto=format&fit=crop'],
+    title: 'Website Design & SEO Pricing Packages | Kairo Studio',
+    description: 'Transparent web design, website development and SEO pricing for UK businesses. Compare our packages and monthly plans with no hidden fees.',
+    images: ['/og-image.png'],
   },
 };
 

@@ -6,16 +6,16 @@ export const metadata: Metadata = {
   title: 'Our Work & Case Studies',
   description: 'View our portfolio of premium websites, applications, and digital products built by Kairo Studio.',
   alternates: {
-    canonical: '/portfolio/',
+    canonical: '/portfolio',
   },
   openGraph: {
     title: 'Our Work & Case Studies | Kairo Studio',
     description: 'View our portfolio of premium websites, applications, and digital products built by Kairo Studio.',
-    url: 'https://kairostudio.co.uk/portfolio/',
+    url: 'https://kairostudio.co.uk/portfolio',
     siteName: 'Kairo Studio',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2940&auto=format&fit=crop',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Kairo Studio Portfolio',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Our Work & Case Studies | Kairo Studio',
     description: 'View our portfolio of premium websites, applications, and digital products built by Kairo Studio.',
-    images: ['https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2940&auto=format&fit=crop'],
+    images: ['/og-image.png'],
   },
 };
 

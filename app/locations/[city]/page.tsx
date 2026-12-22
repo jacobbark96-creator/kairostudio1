@@ -28,12 +28,12 @@ export function generateMetadata({ params }: Props): Metadata {
     title: `Web Design Agency ${location.city} | Kairo Studio`,
     description: location.description,
     alternates: {
-      canonical: `https://kairostudio.co.uk/locations/${location.slug}/`,
+      canonical: `https://kairostudio.co.uk/locations/${location.slug}`,
     },
     openGraph: {
       title: `Web Design Agency ${location.city} | Kairo Studio`,
       description: location.description,
-      url: `https://kairostudio.co.uk/locations/${location.slug}/`,
+      url: `https://kairostudio.co.uk/locations/${location.slug}`,
       images: [
         {
           url: location.image,

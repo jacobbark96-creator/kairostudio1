@@ -2,7 +2,7 @@ import BookingCalendar from '../../src/components/BookingCalendar';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Book a Consultation | Kairo Studio',
+  title: 'Book a Consultation',
   description: 'Schedule a 30-minute consultation with Kairo Studio.',
   robots: {
     index: false, // We want this hidden from search engines
