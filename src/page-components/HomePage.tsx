@@ -34,7 +34,7 @@ export default function HomePage() {
     fetchMarquee();
   }, []);
 
-  const { isJackpot, triggerJackpot } = useUI();
+  const { isJackpot, triggerJackpot, openContactModal } = useUI();
   const [heroTitle, setHeroTitle] = useState('We craft digital experiences that inspire');
   const [heroTitleAlt1, setHeroTitleAlt1] = useState('We build brands that convert');
   const [heroTitleAlt2, setHeroTitleAlt2] = useState('We design products that scale');
@@ -152,7 +152,7 @@ export default function HomePage() {
         </div>
 
         <div className="max-w-7xl mx-auto w-full relative z-10">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div className="text-center mt-8 sm:mt-0">
               {/* Primary H1. Static (server-rendered) so crawlers always see a
                   keyword-focused, national headline rather than an empty animation. */}
@@ -181,13 +181,14 @@ export default function HomePage() {
               </p>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 px-4 sm:px-0">
-                <Link 
-                  href="/book"
+                <button
+                  type="button"
+                  onClick={() => openContactModal()}
                   className="group w-full sm:w-auto px-8 py-4 sm:py-4 bg-gray-900 dark:bg-white text-white dark:text-black rounded-full hover:bg-brand-600 dark:hover:bg-brand-400 dark:hover:text-white transition-all duration-300 flex items-center justify-center gap-2 text-base sm:text-lg font-bold shadow-xl shadow-brand-500/20 hover:shadow-brand-500/40 hover:-translate-y-1 active:scale-[0.98]"
                 >
                   Start Project
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
+                </button>
               </div>
             </div>
           </div>
@@ -222,13 +223,13 @@ export default function HomePage() {
 
 
       
-      <section className="py-16 sm:py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-12 sm:mb-24">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 text-gray-900 dark:text-white tracking-tight">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black mb-3 text-gray-900 dark:text-white tracking-tight">
               Our Services
             </h2>
-            <p className="text-base sm:text-xl text-gray-600 dark:text-gray-400 max-w-[20rem] sm:max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
+            <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-[20rem] sm:max-w-2xl mx-auto mb-6 font-normal leading-relaxed">
               Explore our comprehensive service offerings designed to elevate your brand.
             </p>
             <Link 
@@ -241,16 +242,14 @@ export default function HomePage() {
           </div>
           
           <div 
-            className="flex flex-nowrap sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-10 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 group/grid no-scrollbar"
+            className="flex flex-nowrap sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none pb-8 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 group/grid no-scrollbar"
             onMouseMove={handleServicesMouseMove}
           >
             {services.map((service, index) => (
               <Link
                 key={index}
                 href={service.href}
-                className={`w-[75vw] sm:w-auto shrink-0 snap-center group flex flex-col p-6 sm:p-10 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-gray-200 dark:border-gray-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-2xl hover:shadow-brand-500/10 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden ${
-                  index === 1 ? 'md:-translate-y-8' : ''
-                }`}
+                className="w-[75vw] sm:w-auto shrink-0 snap-center group flex flex-col p-6 bg-white dark:bg-[#0a0a0a] rounded-3xl border border-gray-200 dark:border-gray-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-2xl hover:shadow-brand-500/10 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
               >
                 
                 {/* X-Ray Hover Glow */}
@@ -273,16 +272,14 @@ export default function HomePage() {
                   }}
                 />
                 
-                <div className="relative z-10 mb-8">
-
-                  <service.icon className="w-8 h-8 text-brand-600 dark:text-brand-500 transition-transform duration-300 group-hover:scale-110" />
+                <div className="relative z-10 flex items-center gap-3 mb-4">
+                  <service.icon className="w-6 h-6 shrink-0 text-brand-600 dark:text-brand-500 transition-transform duration-300 group-hover:scale-110" />
+                  <h3 className="text-xl font-display font-bold text-gray-900 dark:text-white">
+                    {service.title}
+                  </h3>
                 </div>
                 
-                <h3 className="relative z-10 text-2xl font-display font-bold mb-3 text-gray-900 dark:text-white">
-                  {service.title}
-                </h3>
-                
-                <p className="relative z-10 text-gray-500 dark:text-gray-400 font-medium text-base leading-relaxed mb-8 flex-grow">
+                <p className="relative z-10 text-gray-500 dark:text-gray-400 font-medium text-sm sm:text-base leading-relaxed mb-5 flex-grow">
                   {service.description}
                 </p>
                 
@@ -351,9 +348,9 @@ export default function HomePage() {
 
 
       {/* Global Reach / Map Section */}
-      <section className="py-16 sm:py-32 bg-gray-50 dark:bg-[#0a0a0a] border-t border-gray-200 dark:border-gray-900 relative">
+      <section className="py-12 sm:py-20 bg-gray-50 dark:bg-[#0a0a0a] border-t border-gray-200 dark:border-gray-900 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-20">
+          <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 text-gray-900 dark:text-white tracking-tight">
               Our Global Reach
             </h2>
@@ -361,9 +358,10 @@ export default function HomePage() {
               With offices across the globe, we are positioned to deliver world-class digital solutions wherever you are.
             </p>
           </div>
-          <div className="w-full h-[400px] md:h-[600px] rounded-3xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800">
-            <WorldMap hideTooltips={true} />
-          </div>
+        </div>
+        {/* Full-bleed, edge-to-edge map */}
+        <div className="w-full h-[280px] sm:h-[360px] md:h-[420px] overflow-hidden border-y border-gray-200 dark:border-gray-800">
+          <WorldMap hideTooltips={true} />
         </div>
       </section>
     </>

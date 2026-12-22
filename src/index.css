@@ -23,6 +23,10 @@
 		scroll-behavior: smooth;
 		-webkit-text-size-adjust: 100%;
 		-webkit-tap-highlight-color: transparent;
+		/* Scale the whole site down so it feels less zoomed in.
+		   Tailwind sizing is rem-based, so this shrinks type and spacing
+		   proportionally (currently ~19% smaller than the browser default). */
+		font-size: 81%;
 	}
 	
 	body {
