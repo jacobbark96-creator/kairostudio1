@@ -1,6 +1,7 @@
 import PortfolioPage from '../../src/components/PortfolioPage';
 import { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
+import { normalizeProjects } from '../../src/lib/publicContent';
 
 export const metadata: Metadata = {
   title: 'Our Work & Case Studies',
@@ -46,7 +47,7 @@ export default async function Page() {
       .order('created_at', { ascending: false });
       
     if (data && data.length > 0) {
-      initialProjects = data;
+      initialProjects = normalizeProjects(data);
     }
   }
 

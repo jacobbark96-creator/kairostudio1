@@ -20,12 +20,12 @@ export function generateMetadata({ params }: Props): Metadata {
 
   if (!location) {
     return {
-      title: 'Office Not Found | Kairo Studio',
+      title: 'Office Not Found',
     };
   }
 
   return {
-    title: `Web Design Agency ${location.city} | Kairo Studio`,
+    title: `Web Design Agency ${location.city}`,
     description: location.description,
     alternates: {
       canonical: `https://kairostudio.co.uk/locations/${location.slug}`,

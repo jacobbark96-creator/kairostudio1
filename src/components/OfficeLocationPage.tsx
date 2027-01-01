@@ -112,7 +112,11 @@ export default function OfficeLocationPage({ location }: OfficeLocationProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent z-10" />
             <img 
               src={location.image} 
-              alt={`Kairo Studio ${location.city} Office`} 
+              alt={
+                location.slug === 'east-anglia'
+                  ? 'Norwich Cathedral, East Anglia — photo by JackPeasePhotography, CC BY 2.0'
+                  : `Kairo Studio ${location.city} Office`
+              } 
               className="absolute inset-0 w-full h-full object-cover"
             />
             

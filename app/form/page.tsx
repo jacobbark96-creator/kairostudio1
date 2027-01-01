@@ -4,6 +4,9 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Discovery Form',
   description: 'Internal discovery call form for Kairo Studio staff.',
+  alternates: {
+    canonical: '/form',
+  },
   robots: {
     index: false,
     follow: false,

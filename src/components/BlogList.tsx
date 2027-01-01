@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 
 import { supabase } from '../lib/supabase';
+import { sanitizeBlogPost } from '../lib/publicContent';
 import SEO from './SEO';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 
@@ -52,7 +53,7 @@ const MOCK_POSTS: BlogPost[] = [
 ];
 
 export default function BlogList({ initialPosts }: { initialPosts?: BlogPost[] | null }) {
-  const [posts, setPosts] = useState<BlogPost[]>(initialPosts || MOCK_POSTS);
+  const [posts, setPosts] = useState<BlogPost[]>((initialPosts || MOCK_POSTS).map((post) => sanitizeBlogPost(post)));
 
   useEffect(() => {
     // Always fetch fresh data on the client so CRM updates are immediately visible,
@@ -65,7 +66,7 @@ export default function BlogList({ initialPosts }: { initialPosts?: BlogPost[] |
         .order('created_at', { ascending: false });
       
       if (data && data.length > 0) {
-        setPosts(data as BlogPost[]);
+        setPosts((data as BlogPost[]).map((post) => sanitizeBlogPost(post)));
       }
     };
     

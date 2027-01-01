@@ -65,15 +65,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   if (supabaseUrl && supabaseAnonKey) {
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
+    // blog_posts has created_at only; selecting updated_at fails and previously
+    // dropped every post from the sitemap.
     const { data: posts } = await supabase
       .from('blog_posts')
-      .select('slug, updated_at, created_at')
+      .select('slug, created_at')
       .eq('published', true);
 
     if (posts && posts.length > 0) {
       const postRoutes = posts.map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(post.updated_at || post.created_at),
+        lastModified: new Date(post.created_at),
         changeFrequency: 'monthly' as const,
         priority: 0.6,
       }));

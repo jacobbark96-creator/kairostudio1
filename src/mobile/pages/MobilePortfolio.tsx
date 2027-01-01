@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
+import { normalizeProjects } from '../../lib/publicContent';
 import { FileText, ChevronDown } from 'lucide-react';
 
 export default function MobilePortfolio() {
@@ -15,7 +16,7 @@ export default function MobilePortfolio() {
   useEffect(() => {
     const fetchProjects = async () => {
       const { data } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
-      if (data) setProjects(data);
+      if (data) setProjects(normalizeProjects(data));
     };
     fetchProjects();
   }, []);

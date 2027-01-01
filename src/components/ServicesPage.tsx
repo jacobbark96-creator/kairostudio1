@@ -591,7 +591,7 @@ export default function ServicesPage() {
             <div className="lg:col-span-7 space-y-8">
               <HolographicCard 
                 title="The Studio Retainer"
-                price="From £79 / mo"
+                price="From £299 / mo"
                 desc="Our most popular model. You get an elite design and development team on standby, treating your digital presence as a continuously evolving product."
                 features={['Unlimited Design Requests', 'Ongoing Development', 'Premium Hosting & Security', 'Priority Support']}
                 icon={Globe}

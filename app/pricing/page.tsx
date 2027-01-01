@@ -1,6 +1,7 @@
 import PricingPage from '../../src/page-components/PricingPage';
 import { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
+import { normalizePlans } from '../../src/lib/publicContent';
 
 export const metadata: Metadata = {
   title: 'Website Design & SEO Pricing Packages',
@@ -46,7 +47,7 @@ export default async function Page() {
       .order('sort_order', { ascending: true });
       
     if (data && data.length > 0) {
-      initialPlans = data;
+      initialPlans = normalizePlans(data);
     }
   }
 

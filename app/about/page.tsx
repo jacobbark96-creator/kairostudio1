@@ -2,7 +2,9 @@ import AboutPage from '../../src/components/AboutPage';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Kairo Studio | UK Web Design & Digital Agency',
+  title: {
+    absolute: 'About Kairo Studio | UK Web Design & Digital Agency',
+  },
   description: 'Kairo Studio is a UK web design and digital agency with offices in Manchester and London, building high-performance websites, software and SEO strategies for businesses nationwide.',
   alternates: {
     canonical: '/about',

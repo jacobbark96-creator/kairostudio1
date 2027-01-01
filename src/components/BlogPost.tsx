@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 import { supabase } from '../lib/supabase';
+import { sanitizeBlogPost } from '../lib/publicContent';
 import SEO from './SEO';
 import { Calendar, Clock, ArrowLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -51,7 +52,7 @@ As your business grows, your website needs to adapt. Templates often hit a wall 
 };
 
 export default function BlogPost({ post, slug }: { post: BlogPost | null, slug: string }) {
-  const currentPost = post || MOCK_POSTS[slug] || null;
+  const currentPost = post ? sanitizeBlogPost(post) : MOCK_POSTS[slug] || null;
 
   if (!currentPost) {
       return (
