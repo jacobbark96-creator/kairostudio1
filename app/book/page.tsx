@@ -4,6 +4,9 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Book a Consultation',
   description: 'Schedule a 30-minute consultation with Kairo Studio.',
+  alternates: {
+    canonical: '/book',
+  },
   robots: {
     index: false, // We want this hidden from search engines
     follow: false,

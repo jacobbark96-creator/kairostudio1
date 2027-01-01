@@ -117,8 +117,7 @@ export default function RootLayout({
         sameAs: [
           'https://instagram.com/kairostudioglobal',
           'https://linkedin.com/company/kairo-studio',
-          'https://github.com/kairostudio',
-          'https://dribbble.com/kairostudio'
+          'https://github.com/kairostudio'
         ]
       },
       {

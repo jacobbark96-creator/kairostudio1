@@ -108,7 +108,7 @@ export default function MobileServices() {
                     <Globe className="w-4 h-4 text-gray-900 dark:text-white" />
                 </div>
                 <h3 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">The Studio Retainer</h3>
-                <span className="inline-block px-3 py-1 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-300 text-xs font-medium rounded-full mb-4">From £79 / mo</span>
+                <span className="inline-block px-3 py-1 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-300 text-xs font-medium rounded-full mb-4">From £299 / mo</span>
                 <p className="text-sm text-gray-600 dark:text-gray-400 font-light leading-relaxed mb-6">
                     Our most popular model. An elite design and development team on standby, treating your digital presence as an evolving product.
                 </p>

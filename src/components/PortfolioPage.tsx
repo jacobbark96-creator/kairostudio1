@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useUI } from '../context/UIContext';
 import SEO from './SEO';
 import { supabase } from '../lib/supabase';
+import { normalizeProjects } from '../lib/publicContent';
 
 interface Project {
   id: string;
@@ -29,7 +30,7 @@ interface Project {
 
 export default function PortfolioPage({ initialProjects = null }: { initialProjects?: any }) {
   const { openContactModal } = useUI();
-  const [projects, setProjects] = useState<Project[]>(initialProjects || []);
+  const [projects, setProjects] = useState<Project[]>(normalizeProjects(initialProjects || []) as Project[]);
   const [loading, setLoading] = useState(!initialProjects);
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
     client: false,
@@ -44,7 +45,7 @@ export default function PortfolioPage({ initialProjects = null }: { initialProje
     // while still utilizing initialProjects for SSR/SEO fallback.
     fetchProjects();
     if (initialProjects) {
-      setProjects(initialProjects);
+      setProjects(normalizeProjects(initialProjects) as Project[]);
       setLoading(false);
     }
   }, [initialProjects]);
@@ -53,7 +54,7 @@ export default function PortfolioPage({ initialProjects = null }: { initialProje
     const { data } = await supabase.from('projects').select('*').order('created_at', { ascending: false });
     if (data) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      setProjects(data as any[]);
+      setProjects(normalizeProjects(data as any[]) as Project[]);
     }
     setLoading(false);
   };

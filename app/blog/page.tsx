@@ -1,6 +1,7 @@
 import BlogList from '../../src/components/BlogList';
 import { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
+import { sanitizeBlogPost } from '../../src/lib/publicContent';
 
 export const metadata: Metadata = {
   title: 'Blog & Insights',
@@ -47,7 +48,7 @@ export default async function Page() {
       .order('created_at', { ascending: false });
       
     if (data && data.length > 0) {
-      initialPosts = data;
+      initialPosts = data.map((post) => sanitizeBlogPost(post));
     }
   }
 

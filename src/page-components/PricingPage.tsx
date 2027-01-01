@@ -5,6 +5,7 @@ import { Check, Sparkles, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useUI } from '../context/UIContext';
 import Link from 'next/link';
+import { normalizePlans } from '../lib/publicContent';
 
 export interface PricingPlan {
   id: string;
@@ -58,7 +59,7 @@ const pricingFaqLd = {
 
 export default function PricingPage({ initialPlans = null }: { initialPlans?: any }) {
   const { openContactModal } = useUI();
-  const [plans, setPlans] = useState<PricingPlan[]>(initialPlans || []);
+  const [plans, setPlans] = useState<PricingPlan[]>(normalizePlans(initialPlans || []) as PricingPlan[]);
   const [loading, setLoading] = useState(!initialPlans);
   const [currency, setCurrency] = useState<'GBP' | 'USD' | 'AUD'>('GBP');
 
@@ -105,7 +106,7 @@ export default function PricingPage({ initialPlans = null }: { initialPlans?: an
     if (!initialPlans) {
       fetchPlans();
     } else {
-      setPlans(initialPlans);
+      setPlans(normalizePlans(initialPlans) as PricingPlan[]);
       setLoading(false);
     }
   }, [initialPlans]);
@@ -120,30 +121,19 @@ export default function PricingPage({ initialPlans = null }: { initialPlans?: an
       if (error) throw error;
       
       if (data) {
-        setPlans(data as PricingPlan[]);
+        setPlans(normalizePlans(data as PricingPlan[]) as PricingPlan[]);
       }
     } catch (error) {
       console.error('Error fetching pricing plans:', error);
       // Fallback data if table doesn't exist yet
       setPlans([
         {
-          id: '1',
-          name: 'Starter',
-          description: 'Perfect for small businesses just getting online.',
-          price: '£99',
-          billing_period: 'per month',
-          features: ['Custom Design', 'Mobile Responsive', 'Basic SEO', 'Fast Hosting'],
-          is_popular: false,
-          button_text: 'Get Started',
-          sort_order: 1
-        },
-        {
           id: '2',
           name: 'Professional',
           description: 'Our most popular plan for growing companies.',
-          price: '£249',
+          price: '£299',
           billing_period: 'per month',
-          features: ['Everything in Starter', 'CMS Integration', 'Advanced SEO', 'Analytics Dashboard', 'Priority Support'],
+          features: ['Local SEO Boost', 'Monthly Reports', 'Content Updates', 'Dedicated Support'],
           is_popular: true,
           button_text: 'Get Started',
           sort_order: 2

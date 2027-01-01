@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Globe } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { normalizeProjects } from '../lib/publicContent';
 
 interface Project {
   id: string;
@@ -43,7 +44,7 @@ export default function FeaturedProjects() {
     }
     
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    setProjects(featuredData as any[]);
+    setProjects(normalizeProjects(featuredData as any[]) as Project[]);
   };
 
   useEffect(() => {

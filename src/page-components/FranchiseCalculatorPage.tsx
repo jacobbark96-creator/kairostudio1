@@ -147,11 +147,6 @@ export default function FranchiseCalculatorPage() {
                           : 'bg-white/5 border-white/10 text-white hover:bg-white/10'
                       }`}
                     >
-                      <span className={`absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs font-bold rounded-full ${
-                        feeChoice === 'flat' ? 'bg-red-500 text-white' : 'bg-red-500/20 text-red-500'
-                      }`}>
-                        Not Recommended
-                      </span>
                       <div className="text-xl font-bold mb-2">Flat Fee</div>
                       <div className="text-3xl font-black tracking-tighter">£{flatFeeAmount}<span className={`text-sm font-normal ${feeChoice === 'flat' ? 'text-black/60' : 'text-white/60'}`}>/mo</span></div>
                     </button>
@@ -164,11 +159,6 @@ export default function FranchiseCalculatorPage() {
                           : 'bg-white/5 border-white/10 text-white hover:bg-white/10'
                       }`}
                     >
-                      <span className={`absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs font-bold rounded-full ${
-                        feeChoice === 'percent' ? 'bg-red-500 text-white' : 'bg-red-500/20 text-red-500'
-                      }`}>
-                        Not Recommended
-                      </span>
                       <div className="text-xl font-bold mb-2">Profit Share</div>
                       <div className="text-3xl font-black tracking-tighter">10%<span className={`text-sm font-normal ${feeChoice === 'percent' ? 'text-black/60' : 'text-white/60'}`}> of profits</span></div>
                     </button>
